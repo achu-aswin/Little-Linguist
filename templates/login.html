@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gayathri Speak Smart – Login</title>
+    <title>Little Linguist – Login</title>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -199,7 +199,6 @@
         }
         @keyframes spin { to{transform:rotate(360deg);} }
 
-        /* ── Forgot Password Modal ── */
         .modal-overlay {
             display:none; position:fixed; inset:0;
             background:rgba(20,20,40,.6); z-index:1000;
@@ -284,18 +283,17 @@
 <div class="bg-blob blob2"></div>
 <div class="bg-blob blob3"></div>
 <div class="bg-blob blob4"></div>
-<div class="deco-star" style="top:12%;left:18%;font-size:20px;animation-delay:0s;">★</div>
-<div class="deco-star" style="top:8%;right:22%;font-size:16px;animation-delay:1s;">✦</div>
-<div class="deco-star" style="bottom:20%;left:15%;font-size:24px;animation-delay:2s;">★</div>
-<div class="deco-star" style="bottom:30%;right:18%;font-size:14px;animation-delay:.5s;">✦</div>
-<div class="deco-star" style="top:50%;left:8%;font-size:18px;animation-delay:1.8s;">✧</div>
-<div class="deco-star" style="top:35%;right:8%;font-size:28px;animation-delay:3s;">⌒</div>
+<div class="deco-star" style="top:12%;left:18%;font-size:20px;animation-delay:0s;">&#9733;</div>
+<div class="deco-star" style="top:8%;right:22%;font-size:16px;animation-delay:1s;">&#10022;</div>
+<div class="deco-star" style="bottom:20%;left:15%;font-size:24px;animation-delay:2s;">&#9733;</div>
+<div class="deco-star" style="bottom:30%;right:18%;font-size:14px;animation-delay:.5s;">&#10022;</div>
+<div class="deco-star" style="top:50%;left:8%;font-size:18px;animation-delay:1.8s;">&#10023;</div>
+<div class="deco-star" style="top:35%;right:8%;font-size:28px;animation-delay:3s;">&#8978;</div>
 
-<!-- ===================== MAIN CARD ===================== -->
 <div class="card">
     <div class="header">
         <div class="mascot-wrap">🦉</div>
-        <div class="app-title">Gayathri Speak Smart</div>
+        <div class="app-title">Little Linguist</div>
         <div class="app-sub">✨ Learn English the fun way!</div>
     </div>
 
@@ -304,7 +302,7 @@
         <button class="role-tab"        onclick="switchRole('teacher', this)">👩‍🏫 Teacher</button>
     </div>
 
-    <!-- ══════════ STUDENT PANEL ══════════ -->
+    <!-- STUDENT PANEL -->
     <div class="panel active" id="studentPanel">
 
         <div id="studentLogin">
@@ -313,7 +311,7 @@
             </div>
 
             <div class="info-note">
-                🪪 Use your <strong>User ID</strong> (given when you registered, e.g. <strong>GSS-A3K7P</strong>) and your <strong>password</strong> to log in.
+                🪪 Use your <strong>User ID</strong> (given when you registered, e.g. <strong>LL-A3K7P</strong>) and your <strong>password</strong> to log in.
             </div>
 
             <div class="form-group">
@@ -321,7 +319,7 @@
                 <div class="input-wrap">
                     <span class="input-icon">🪪</span>
                     <input type="text" class="form-input uid-input" id="studentUserIdCode"
-                           placeholder="GSS-XXXXX" maxlength="9" autocomplete="off"
+                           placeholder="LL-XXXXX" maxlength="9" autocomplete="off"
                            oninput="this.value=this.value.toUpperCase()">
                 </div>
             </div>
@@ -350,13 +348,13 @@
 
             <div class="uid-reveal" id="uidRevealBox">
                 <div class="uid-reveal-label">🎉 Your Unique User ID</div>
-                <div class="uid-reveal-code" id="uidRevealCode">GSS-XXXXX</div>
+                <div class="uid-reveal-code" id="uidRevealCode">LL-XXXXX</div>
                 <div class="uid-reveal-note">📋 Save this ID! You will need it every time you log in.</div>
                 <button class="uid-copy-btn" onclick="copyUserId()">📋 Copy ID</button>
             </div>
 
             <div class="info-note">
-                📌 <strong>Note:</strong> After you register, you'll get a unique <strong>User ID</strong> like <em>GSS-A3K7P</em>. Save it — you'll use it to log in!
+                📌 <strong>Note:</strong> After you register, you'll get a unique <strong>User ID</strong> like <em>LL-A3K7P</em>. Save it — you'll use it to log in!
             </div>
 
             <div class="form-group">
@@ -386,6 +384,7 @@
                             <option value="5">Class 5</option><option value="6">Class 6</option>
                             <option value="7">Class 7</option><option value="8">Class 8</option>
                             <option value="9">Class 9</option><option value="10">Class 10</option>
+                            <option value="11">Class 11</option><option value="12">Class 12</option>
                         </select>
                     </div>
                 </div>
@@ -423,7 +422,7 @@
 
     </div>
 
-    <!-- ══════════ TEACHER PANEL ══════════ -->
+    <!-- TEACHER PANEL -->
     <div class="panel" id="teacherPanel">
 
         <div id="teacherLogin">
@@ -486,7 +485,6 @@
 
     </div>
 
-    <!-- Admin link -->
     <div style="margin-top:22px; padding-top:16px; border-top:2px solid var(--border); text-align:center;">
         <a href="/admin/login"
            style="font-size:12px; font-weight:700; color:var(--muted); text-decoration:none;
@@ -498,9 +496,9 @@
         </a>
     </div>
 
-</div><!-- /card -->
+</div>
 
-<!-- ===================== FORGOT PASSWORD MODAL ===================== -->
+<!-- FORGOT PASSWORD MODAL -->
 <div class="modal-overlay" id="forgotModal" onclick="closeForgotModalOutside(event)">
     <div class="modal-box" id="forgotBox">
         <button class="modal-close" onclick="closeForgotModal()" title="Close">×</button>
@@ -527,7 +525,7 @@
                 <div class="input-wrap">
                     <span class="input-icon">🪪</span>
                     <input type="text" class="form-input uid-input" id="resetUserIdCode"
-                           placeholder="GSS-XXXXX" maxlength="9" autocomplete="off"
+                           placeholder="LL-XXXXX" maxlength="9" autocomplete="off"
                            oninput="this.value=this.value.toUpperCase()">
                 </div>
             </div>
@@ -560,6 +558,7 @@
                             <option value="5">Class 5</option><option value="6">Class 6</option>
                             <option value="7">Class 7</option><option value="8">Class 8</option>
                             <option value="9">Class 9</option><option value="10">Class 10</option>
+                            <option value="11">Class 11</option><option value="12">Class 12</option>
                         </select>
                     </div>
                 </div>
@@ -674,8 +673,8 @@ async function loginStudent() {
         showAlert('studentLoginError','studentLoginErrorMsg','Please enter your User ID and password.');
         return;
     }
-    if (!userIdCode.startsWith('GSS-') || userIdCode.length !== 9) {
-        showAlert('studentLoginError','studentLoginErrorMsg','User ID format: GSS-XXXXX (9 characters).');
+    if (!userIdCode.startsWith('LL-') || userIdCode.length !== 8) {
+        showAlert('studentLoginError','studentLoginErrorMsg','User ID format: LL-XXXXX (8 characters).');
         return;
     }
     setLoading(btn, true, '🚀 Login to Learn!');
@@ -879,8 +878,8 @@ async function submitVerify() {
     const division   = document.getElementById('resetDivision').value;
     const btn        = document.getElementById('verifyBtn');
 
-    if (!userIdCode) { showAlert('verifyError','verifyErrorMsg','Please enter your User ID (e.g. GSS-A3K7P).'); return; }
-    if (!userIdCode.startsWith('GSS-') || userIdCode.length !== 9) { showAlert('verifyError','verifyErrorMsg','User ID format must be GSS-XXXXX (9 characters).'); return; }
+    if (!userIdCode) { showAlert('verifyError','verifyErrorMsg','Please enter your User ID (e.g. LL-A3K7P).'); return; }
+    if (!userIdCode.startsWith('LL-') || userIdCode.length !== 9) { showAlert('verifyError','verifyErrorMsg','User ID format must be LL-XXXXX (9 characters).'); return; }
     if (!name)       { showAlert('verifyError','verifyErrorMsg','Please enter your full name.'); return; }
     if (!rollNo)     { showAlert('verifyError','verifyErrorMsg','Please enter your roll number.'); return; }
     if (!className || !division) { showAlert('verifyError','verifyErrorMsg','Please select your Class and Division.'); return; }
@@ -973,7 +972,6 @@ function updateStrengthUI(pw, fill, label) {
     label.style.color     = lvl.color;
 }
 
-// Secret keyboard shortcut: Shift + Alt + A
 document.addEventListener('keydown', e => {
     if (e.shiftKey && e.altKey && e.key === 'A') {
         window.location.href = '/admin/login';
@@ -982,5 +980,3 @@ document.addEventListener('keydown', e => {
 </script>
 </body>
 </html>
-
-

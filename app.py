@@ -94,14 +94,14 @@ DIFFICULTY_XP = {
 }
 
 # ================= VALID CLASS / DIVISION OPTIONS =================
-VALID_CLASSES    = [str(i) for i in range(1, 11)]
+VALID_CLASSES    = [str(i) for i in range(1, 13)]  # Classes 1-12
 VALID_DIVISIONS  = ["A", "B", "C", "D", "E"]
 
 # ================= USER ID GENERATION =================
 def generate_user_id():
     chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
     suffix = ''.join(random.choices(chars, k=5))
-    return f"GSS-{suffix}"
+    return f"LL-{suffix}"
 
 def generate_unique_user_id(conn):
     for _ in range(20):
@@ -111,7 +111,7 @@ def generate_unique_user_id(conn):
         ).fetchone()
         if not existing:
             return uid
-    return f"GSS-{int(time.time() * 1000) % 100000:05d}"
+    return f"LL-{int(time.time() * 1000) % 100000:05d}"
 
 # ================= BADGE DEFINITIONS =================
 ALL_BADGES = [
@@ -913,7 +913,7 @@ def init_db():
         for student in existing_students:
             for _ in range(50):
                 suffix = ''.join(random.choices(chars, k=5))
-                uid = f"GSS-{suffix}"
+                uid = f"LL-{suffix}"
                 if uid not in used_ids:
                     used_ids.add(uid)
                     c.execute('UPDATE users SET user_id_code=? WHERE id=?', (uid, student['id']))
@@ -1918,7 +1918,7 @@ def signup():
                 return jsonify({"success": False, "message": "Roll number is required"})
             if class_name not in VALID_CLASSES:
                 conn.close()
-                return jsonify({"success": False, "message": "Please select a valid class (1–10)"})
+                return jsonify({"success": False, "message": "Please select a valid class (1–12)"})
             if division not in VALID_DIVISIONS:
                 conn.close()
                 return jsonify({"success": False, "message": "Please select a valid division (A–E)"})
@@ -3268,7 +3268,7 @@ def get_all_students():
 @teacher_required
 def get_student_details(user_id_code):
     conn = get_db_connection()
-    if user_id_code.startswith('GSS-'):
+    if user_id_code.startswith('LL-'):
         student = conn.execute('''
             SELECT u.name, u.roll_no, u.user_id_code, u.class_name, u.division,
                    sp.xp, sp.conversation_xp, sp.roleplay_xp,
@@ -3388,6 +3388,6 @@ def teacher_reset_student_password():
     conn.close()
     return jsonify({"success": True, "message": f"Password for {user['name']} (Class {user['class_name']}-{user['division']}) reset successfully"})
 
-if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 10000))  # Render provides PORT
-    app.run(host="0.0.0.0", port=port)
+# ================= RUN =================
+if __name__ == '__main__':
+    app.run(debug=True)
